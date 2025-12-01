@@ -1,0 +1,67 @@
+    :root{
+      --blue-900:#0b3668; --blue-700:#1761b0; --blue-500:#2a89ff; --bg:#f4f8ff; --card:#ffffff;
+      --muted:#6b7280; --shadow: 0 6px 18px rgba(11,54,104,0.08);
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#0b2546}
+    .app{display:flex;min-height:100vh}
+    
+    /* sidebar */
+    .sidebar{width:260px;background:linear-gradient(180deg,var(--blue-900),var(--blue-700));color:#fff;padding:24px; z-index: 1000; position: fixed;height: 100vh;       /* ← Biar setinggi layar */
+    overflow-y: auto;}
+    .brand{font-size:20px;font-weight:700;letter-spacing:0.4px;margin-bottom:18px}
+    .nav{margin-top:10px}
+    .nav a{display:block;padding:10px 12px;border-radius:8px;color:#dbeafe;text-decoration:none;margin-bottom:6px}
+    .nav a.active, .nav a:hover{background:rgba(255,255,255,0.08);color:#fff}
+    .sidebar .small{font-size:12px;opacity:0.9}
+
+    .logo-wrap {
+    text-align: center;
+    margin-bottom: 16px;
+    }
+
+    .logo {
+        width: 80px;      /* bisa disesuaikan */
+        height: auto;
+        border-radius: 12px; /* opsional, kalau mau sudut agak rounded */
+    }
+
+    /* main */
+    .main {
+    flex: 1;
+    padding: 28px;
+    margin-left: 260px; /* supaya konten tidak di bawah sidebar */
+    }
+
+    .header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+    .search{background:#fff;padding:8px 12px;border-radius:10px;box-shadow:var(--shadow);display:flex;align-items:center}
+    .card-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:18px}
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:var(--shadow)}
+    .card h3{margin:0;font-size:14px;color:var(--muted)}
+    .card p{margin:8px 0 0;font-size:20px;font-weight:700}
+
+    /* flexible sections */
+    .grid-2{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+    .table{width:100%;border-collapse:collapse}
+    .table th, .table td{padding:8px 10px;text-align:left;border-bottom:1px solid #eef2ff;font-size:14px}
+    .muted{color:var(--muted);font-size:13px}
+    .btn{display:inline-block;padding:8px 12px;border-radius:8px;background:var(--blue-500);color:#fff;text-decoration:none}
+
+    /* responsive */
+    @media(max-width:900px){.card-row{grid-template-columns:repeat(1,1fr)}.sidebar{display:none}.app{flex-direction:column}.grid-2{grid-template-columns:1fr}}
+
+    footer {
+    position: fixed;
+    bottom: 0;
+    left: 260px;
+    right: 0;
+
+    background: var(--card); 
+    color: var(--muted);
+    font-size: 10px;
+    padding: 6px 12px;  
+    text-align: center;
+
+    box-shadow: var(--shadow); 
+    }
